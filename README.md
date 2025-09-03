@@ -1,6 +1,20 @@
 # FFmpeg Video Processing Service for Railway
 
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/template/ffmpeg-video-service)
+
 A containerized Node.js service that processes videos using FFmpeg to extract audio tracks and video frames, returning base64-encoded data for n8n automation workflows.
+
+## 🚀 Quick Deploy
+
+### Option 1: One-Click Railway Deploy (Fastest)
+
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/template/ffmpeg-video-service)
+
+Click the button above to deploy instantly to Railway. No setup required!
+
+### Option 2: Manual GitHub + Railway Deploy
+
+Follow the detailed instructions below for manual deployment.
 
 ## Features
 
@@ -273,4 +287,3 @@ For issues with this service:
 
 MIT License - feel free to modify and use for your projects.
 
-# FFMPEG_SERVICE
