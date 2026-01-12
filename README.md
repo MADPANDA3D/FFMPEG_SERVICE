@@ -1,44 +1,63 @@
-# FFmpeg Video Processing Service for Railway
+<p align="center">
+  <img src="./assets/brand/header.jpg" alt="FFmpeg Video Processing Service header" />
+</p>
+
+<p align="center">
+  <a href="https://railway.com/template/ffmpeg-video-service"><img src="https://railway.com/button.svg" alt="Deploy on Railway" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white" alt="Node.js 18+" /></a>
+  <a href="https://ffmpeg.org/"><img src="https://img.shields.io/badge/FFmpeg-enabled-000000?logo=ffmpeg&logoColor=white" alt="FFmpeg" /></a>
+</p>
+
+<h1 align="center">FFmpeg Video Processing Service for Railway</h1>
+
+<p align="center">Containerized Node.js service that extracts audio and frames with FFmpeg for n8n workflows.</p>
+
+## Overview
+
+This service accepts video URLs and returns audio tracks and frame captures as base64-encoded data. It is built for Railway deployment and integrates cleanly with n8n automation workflows.
+
+## Status
+
+- Stage: stable
+- Maintainer: MADPANDA3D
+- Support: GitHub issues
+
+## Deploy
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/template/ffmpeg-video-service)
-
-A containerized Node.js service that processes videos using FFmpeg to extract audio tracks and video frames, returning base64-encoded data for n8n automation workflows.
-
-## 🚀 Quick Deploy
-
-### Option 1: One-Click Railway Deploy (Fastest)
-
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/template/ffmpeg-video-service)
-
-Click the button above to deploy instantly to Railway. No setup required!
-
-### Option 2: Manual GitHub + Railway Deploy
-
-Follow the detailed instructions below for manual deployment.
 
 ## Features
 
-- **Audio Extraction**: Extract audio from videos as WAV format (pcm_s16le, 44100Hz, stereo)
-- **Frame Extraction**: Extract video frames as JPEG images at specified frame rates
-- **Base64 Encoding**: Returns all media data as base64-encoded JSON responses
-- **Railway Ready**: Optimized for Railway deployment with Docker
-- **n8n Integration**: Designed specifically for n8n automation workflows
-- **Error Handling**: Robust error handling and temporary file cleanup
+- Audio extraction to WAV (pcm_s16le, 44100Hz, stereo)
+- Frame extraction to JPEG at configurable frame rates
+- Base64-encoded responses for easy automation handling
+- Railway-ready Docker deployment
+- n8n workflow integration
+- Automatic temp file cleanup with solid error handling
+
+## Tech Stack
+
+- Runtime: Node.js 18+
+- Media: FFmpeg
+- Hosting: Railway (Docker)
 
 ## API Endpoints
 
 ### Health Check
+
 ```
 GET /health
 ```
-Returns service status and version information.
 
 ### Extract Audio
+
 ```
 POST /extract-audio
 ```
 
-**Request Body:**
+Request body:
+
 ```json
 {
   "videoUrl": "https://example.com/video.mp4",
@@ -47,7 +66,8 @@ POST /extract-audio
 }
 ```
 
-**Response:**
+Response:
+
 ```json
 {
   "success": true,
@@ -63,11 +83,13 @@ POST /extract-audio
 ```
 
 ### Extract Frames
+
 ```
 POST /extract-frames
 ```
 
-**Request Body:**
+Request body:
+
 ```json
 {
   "videoUrl": "https://example.com/video.mp4",
@@ -78,7 +100,8 @@ POST /extract-frames
 }
 ```
 
-**Response:**
+Response:
+
 ```json
 {
   "success": true,
@@ -101,53 +124,23 @@ POST /extract-frames
 }
 ```
 
-## Railway Deployment Instructions
+## Railway Deployment (Manual)
 
-### Step 1: Create GitHub Repository
+1. Create a GitHub repository and push the project.
+2. In Railway, create a new project and select "Deploy from GitHub repo".
+3. Railway will detect the Dockerfile automatically.
+4. After deploy, test: `https://your-service-name.railway.app/health`.
 
-1. Create a new repository on GitHub
-2. Clone this project to your local machine
-3. Push all files to your GitHub repository:
+## Test with Sample Video
 
-```bash
-git init
-git add .
-git commit -m "Initial commit: FFmpeg video processing service"
-git branch -M main
-git remote add origin https://github.com/yourusername/your-repo-name.git
-git push -u origin main
-```
+Sample video URL:
 
-### Step 2: Deploy to Railway
-
-1. **Sign up/Login to Railway**: Go to [railway.app](https://railway.app)
-
-2. **Create New Project**: 
-   - Click "New Project"
-   - Select "Deploy from GitHub repo"
-   - Choose your repository
-
-3. **Configure Deployment**:
-   - Railway will automatically detect the Dockerfile
-   - No additional configuration needed
-   - The service will automatically use the PORT environment variable
-
-4. **Wait for Deployment**:
-   - Railway will build and deploy your service
-   - You'll get a public URL like: `https://your-service-name.railway.app`
-
-5. **Test the Deployment**:
-   - Visit: `https://your-service-name.railway.app/health`
-   - You should see a JSON response confirming the service is running
-
-### Step 3: Test with Sample Video
-
-Use this test video URL:
 ```
 https://vxnhltixxjvfhenepeyl.supabase.co/storage/v1/object/public/user-files/9c325b47-650a-466e-8164-916b462eb0c5/1756927478017-dtbbhw1clyl.mp4
 ```
 
-**Test Audio Extraction:**
+Test audio extraction:
+
 ```bash
 curl -X POST https://your-service-name.railway.app/extract-audio \
   -H "Content-Type: application/json" \
@@ -158,7 +151,8 @@ curl -X POST https://your-service-name.railway.app/extract-audio \
   }'
 ```
 
-**Test Frame Extraction:**
+Test frame extraction:
+
 ```bash
 curl -X POST https://your-service-name.railway.app/extract-frames \
   -H "Content-Type: application/json" \
@@ -173,9 +167,8 @@ curl -X POST https://your-service-name.railway.app/extract-frames \
 
 ## n8n Integration
 
-### HTTP Request Node Configuration
+HTTP Request node configuration (audio):
 
-**For Audio Extraction:**
 ```json
 {
   "method": "POST",
@@ -191,7 +184,8 @@ curl -X POST https://your-service-name.railway.app/extract-frames \
 }
 ```
 
-**For Frame Extraction:**
+HTTP Request node configuration (frames):
+
 ```json
 {
   "method": "POST",
@@ -209,28 +203,23 @@ curl -X POST https://your-service-name.railway.app/extract-frames \
 }
 ```
 
-### Sample n8n Workflow
-
-1. **Code Node**: Create processing jobs
-2. **Switch Node**: Route to audio or frame extraction
-3. **HTTP Request Nodes**: Call the appropriate endpoint
-4. **Process Response**: Handle the base64 data
-
 ## Local Development
 
-### Prerequisites
+Prerequisites:
 - Node.js 18+
 - FFmpeg installed locally
 
-### Setup
+Setup:
+
 ```bash
 npm install
 npm start
 ```
 
-The service will run on `http://localhost:3000`
+Service runs at `http://localhost:3000`.
 
-### Docker Development
+Docker:
+
 ```bash
 docker build -t ffmpeg-video-service .
 docker run -p 3000:3000 ffmpeg-video-service
@@ -238,12 +227,11 @@ docker run -p 3000:3000 ffmpeg-video-service
 
 ## Environment Variables
 
-- `PORT`: Server port (automatically set by Railway)
-- No other environment variables required
+- `PORT`: Server port (set automatically by Railway)
 
 ## Error Handling
 
-The service includes comprehensive error handling for:
+The service handles:
 - Invalid video URLs
 - Download failures
 - FFmpeg processing errors
@@ -253,37 +241,74 @@ The service includes comprehensive error handling for:
 
 ## Performance Considerations
 
-- Uses `/tmp` directory for temporary file storage
-- Automatic cleanup after processing
-- 60-second timeout for video downloads
-- Memory-efficient streaming where possible
-- Supports videos up to Railway's memory limits
+- Uses `/tmp` for processing
+- Cleans temp files after each request
+- 60-second download timeout
+- Supports videos up to Railway memory limits
 
 ## Troubleshooting
 
-### Common Issues
-
-1. **Service not responding**: Check Railway logs for deployment errors
-2. **FFmpeg errors**: Ensure video URL is accessible and valid
-3. **Memory issues**: Large videos may exceed Railway's memory limits
-4. **Timeout errors**: Very long videos may timeout during processing
-
-### Railway Logs
-
-View logs in Railway dashboard:
-- Go to your project
-- Click on the service
-- View "Logs" tab for debugging information
-
-## Support
-
-For issues with this service:
-1. Check Railway deployment logs
-2. Test with the provided sample video URL
-3. Verify n8n HTTP request configuration
-4. Check video URL accessibility
+- Service not responding: check Railway logs
+- FFmpeg errors: verify video URL validity
+- Memory issues: large videos may exceed Railway limits
+- Timeout errors: long videos may exceed processing time
 
 ## License
 
-MIT License - feel free to modify and use for your projects.
+MIT.
 
+## Support
+
+[![Donate to the Project](https://img.shields.io/badge/Donate_to_the_Project-Support_Development-ff69b4?style=for-the-badge&logo=heart&logoColor=white)](https://donate.stripe.com/cNidRbdkAbdP8iU7SD4ko0b)
+
+## Affiliate Links
+
+<details>
+<summary>Services I use (affiliate)</summary>
+
+Using these links helps support continued development.
+
+### Hostinger VPS
+- [KVM 1](https://www.hostinger.com/cart?product=vps%3Avps_kvm_1&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a491-d783-7057-85d2-27de6e01e2c5)
+- [KVM 2](https://www.hostinger.com/cart?product=vps%3Avps_kvm_2&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a492-26cf-7333-b6d7-692e17bf8ce1)
+- [KVM 4](https://www.hostinger.com/cart?product=vps%3Avps_kvm_4&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a492-531e-70d3-83f5-e28eb919466d)
+- [KVM 8](https://www.hostinger.com/cart?product=vps%3Avps_kvm_8&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a492-7ce9-70fb-b96c-2184abc56764)
+
+### Cloud Hosting
+- [Cloud Economy](https://www.hostinger.com/cart?product=hosting%3Acloud_economy&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a48f-e7fa-7358-9ff0-f9ba2e8d6e36)
+- [Cloud Professional](https://www.hostinger.com/cart?product=hosting%3Acloud_professional&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a490-20fd-70bc-959e-a1f2cd9a69a6)
+- [Cloud Enterprise](https://www.hostinger.com/cart?product=hosting%3Acloud_enterprise&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a490-5972-72e4-850f-40d618988dc1)
+
+### Web Hosting
+- [Premium](https://www.hostinger.com/cart?product=hosting%3Ahostinger_premium&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a48f-4c21-7199-9918-8f31a3f6a0d9)
+- [Business](https://www.hostinger.com/cart?product=hosting%3Ahostinger_business&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a48f-1135-72ba-acbb-13e0e7550db0)
+
+### Website Builder
+- [Premium](https://www.hostinger.com/cart?product=hosting%3Ahostinger_premium&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a492-f240-7309-b3fe-9f6909fbc769&product_type=website-builder)
+- [Business](https://www.hostinger.com/cart?product=hosting%3Ahostinger_business&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a492-7ce9-70fb-b96c-2184abc56764)
+
+### Agency Hosting
+- [Startup](https://www.hostinger.com/cart?product=hosting%3Aagency_startup&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a490-d03c-71de-9acf-08fd4fa911de)
+- [Growth](https://www.hostinger.com/cart?product=hosting%3Aagency_growth&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a491-6af4-731f-8947-f1458f07fa5b)
+- [Professional](https://www.hostinger.com/cart?product=hosting%3Aagency_professional&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a491-03fb-73f8-9910-044a0a33393a)
+
+### Email
+- [Business Pro](https://www.hostinger.com/cart?product=hostinger_mail%3Apro&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a493-5c27-727b-b7f9-8747ffb4e5ee)
+- [Business Premium](https://www.hostinger.com/cart?product=hostinger_mail%3Apremium&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a493-a3fc-72b8-a961-94ed6e1c70e6)
+
+### Reach
+- [Reach 500](https://www.hostinger.com/cart?product=reach%3A500&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a494-3ebf-7367-b409-9948de50a297)
+- [Reach 1000](https://www.hostinger.com/cart?product=reach%3A1000&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a494-8bb9-726e-bb8d-9de9a72a3c21)
+- [Reach 2500](https://www.hostinger.com/cart?product=reach%3A2500&period=12&referral_type=cart_link&REFERRALCODE=ZUWMADPANOFE&referral_id=0199a494-c9c1-7191-b600-cafa2e9adafc)
+
+</details>
+
+## Contact
+
+Open an issue in `MADPANDA3D/FFMPEG_SERVICE`.
+
+<p align="center">
+  <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=316,fit=crop,q=95/dJo56xnDoJCnbgxg/official-logo-mxBMZGQ8Owc8p2M2.jpeg" width="160" alt="MADPANDA3D logo" />
+  <br />
+  <strong>MADPANDA3D</strong>
+</p>
