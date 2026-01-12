@@ -3,7 +3,6 @@
 </p>
 
 <p align="center">
-  <a href="https://railway.com/template/ffmpeg-video-service"><img src="https://railway.com/button.svg" alt="Deploy on Railway" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white" alt="Node.js 18+" /></a>
   <a href="https://ffmpeg.org/"><img src="https://img.shields.io/badge/FFmpeg-enabled-000000?logo=ffmpeg&logoColor=white" alt="FFmpeg" /></a>
